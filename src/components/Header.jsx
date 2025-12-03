@@ -9,10 +9,9 @@ import aeonLogo from '../assets/Aeon_logo.png';
 const Header = () => {
   // State management
   const [isMenuOpen, setIsMenuOpen] = useState(false); // Controls mobile menu visibility
-   const [headerShadow, setHeaderShadow] = useState(false); // Controls header shadow effect
-   const [activeSection, setActiveSection] = useState(''); // Tracks which section is currently in view
-   const [headerHeight, setHeaderHeight] = useState(80); // Stores the header's height for scroll calculations
-   const [isScrolled, setIsScrolled] = useState(false); // Tracks if user has scrolled past header
+  const [activeSection, setActiveSection] = useState(''); // Tracks which section is currently in view
+  const [headerHeight, setHeaderHeight] = useState(80); // Stores the header's height for scroll calculations
+  const [isScrolled, setIsScrolled] = useState(false); // Tracks if user has scrolled past header
   const headerRef = React.useRef(null); // Reference to header element for height calculations
 
   // Toggle mobile menu
@@ -38,6 +37,37 @@ const Header = () => {
     window.addEventListener('resize', updateHeaderHeight);
     return () => window.removeEventListener('resize', updateHeaderHeight);
   }, []);
+
+  // Handle scroll for secondary nav visibility and active section highlighting
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Show secondary ribbon when user scrolls past the main header
+      if (currentScrollY > headerHeight) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+
+      // Determine active section based on scroll position
+      const sections = ['meet-aeon', 'capabilities', 'delightful-service', 'pricing', 'testimonials', 'contact'];
+      const scrollPosition = currentScrollY + 150;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Run once on mount to set initial state
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [headerHeight]);
 
   
 

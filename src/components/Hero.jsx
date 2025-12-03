@@ -12,9 +12,9 @@ const Hero = () => {
   const badgeRef = useScrollAnimation();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#0A0A0A] via-[#101010] to-[#0A0A0A] overflow-hidden  md:py-32">
+  <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#0A0A0A] via-[#101010] to-[#0A0A0A] overflow-hidden md:py-32 pb-28 md:pb-40">
       {/* Orb Background */}
-      <div className="w-full h-[400px] md:h-[700px] lg:h-[950px] absolute top-[45%] md:top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
+      <div className="w-full h-[360px] sm:h-[420px] md:h-[540px] lg:h-[720px] xl:h-[840px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
         <Orb
           hoverIntensity={0.5}
           rotateOnHover={true}
@@ -31,7 +31,8 @@ const Hero = () => {
 
       <div className="container mx-auto px-6 relative z-20">
         <div className="flex justify-center">
-          <div className="text-center max-w-6xl">
+          {/* Add top margin so the heading sits slightly lower inside the orb */}
+          <div className="text-center max-w-6xl mt-6 md:mt-10 lg:mt-12">
           
 
             <h2
